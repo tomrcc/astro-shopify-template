@@ -24,12 +24,7 @@ value:
     url: /collections/featured/
 _inputs:
   heading:
-    type: markdown
-    options:
-      bold: true
-      italic: true
-      table: true
-      image: true
+    type: text
   subheading:
     type: textarea
   image:
