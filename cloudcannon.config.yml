@@ -1,58 +1,118 @@
-timezone: Pacific/Auckland
-
 paths:
-  static: public
   uploads: public/images
-
+  uploads_use_relative_path: false
+  static: public
 collections_config:
   pages:
     path: src/content/pages
-    url: /[slug]/
     icon: wysiwyg
+    url: /[slug]/
+    disable_url: false
+    include_developer_files: false
     _enabled_editors:
       - visual
       - content
       - data
+    _inputs:
+      $.content_blocks[*].subheading:
+        type: markdown
+        options:
+          allow_resize: true
+          allow_custom_markup: false
+          remove_custom_markup: false
+          initial_height: 320
+          align:
+          blockquote: true
+          bold: true
+          bulletedlist: true
+          center:
+          code: false
+          copyformatting: false
+          embed: false
+          expandable: false
+          format:
+          height:
+          horizontalrule: false
+          image: true
+          image_size_attributes: false
+          indent: false
+          italic: true
+          justify:
+          left:
+          link: true
+          mime_type:
+          numberedlist: true
+          outdent: false
+          paths:
+          redo: false
+          removeformat: true
+          resize_style: contain
+          right:
+          snippet: true
+          strike: true
+          styles:
+          subscript: false
+          superscript: false
+          table: true
+          underline: true
+          undo: true
+          width:
+          required: false
+          required_message:
+          min_length:
+          min_length_message:
+          max_length:
+          max_length_message:
+          pattern:
+          pattern_message:
+          min_graphemes:
+          min_graphemes_message:
+          max_graphemes:
+          max_graphemes_message:
+          min_words:
+          min_words_message:
+          max_words:
+          max_words_message:
+          locale:
+          empty_type:
+        cascade: false
+    add_options:
+      - name: Page builder
+        icon: dashboard
+        schema: page_builder
+      - name: Text page
+        icon: article
+        editor: content
+        schema: default
+    disable_add: false
+    disable_add_folder: false
+    disable_file_actions: false
     schemas:
       default:
         path: .cloudcannon/schemas/page.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: true
         name: Text page
         icon: article
       page_builder:
         path: .cloudcannon/schemas/page-builder.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: true
         name: Page builder
         icon: dashboard
         new_preview_url: /about/
-    add_options:
-      - name: Page builder
-        schema: page_builder
-        icon: dashboard
-      - name: Text page
-        schema: default
-        icon: article
-        editor: content
   posts:
     path: src/content/posts
     name: Journal
-    description: Blog posts. Each one can link products to shop below it.
-    url: /blog/[slug]/
     icon: post_add
-    _enabled_editors:
-      - visual
-      - content
-      - data
-    schemas:
-      default:
-        path: .cloudcannon/schemas/post.md
-        name: Journal post
-        icon: post_add
-    add_options:
-      - name: Journal post
-        schema: default
-        icon: post_add
-    sort_options:
-      - key: date
-        order: desc
+    url: /blog/[slug]/
+    disable_url: false
+    include_developer_files: false
+    description: Blog posts. Each one can link products to shop below it.
     preview:
       text:
         - key: title
@@ -60,29 +120,43 @@ collections_config:
         - key: date
       image:
         - key: image
+    sort_options:
+      - key: date
+        order: desc
+    _enabled_editors:
+      - visual
+      - content
+      - data
     _inputs:
       date:
         type: date
         instance_value: NOW
+        cascade: true
       author:
         type: text
+        cascade: true
       image:
         type: image
+        cascade: true
       image_alt:
         type: text
         label: Image description
+        cascade: true
       shop:
         type: object
-        label: Shop this post
         options:
           preview:
             icon: storefront
+          required: false
+        label: Shop this post
+        cascade: true
       shop.heading:
         type: text
+        cascade: true
       shop.products:
         type: multiselect
-        comment: Shown below the post, and the post is listed on each product's page. Run the product sync to list new products.
         options:
+          allow_empty: true
           values: data.shopify_products
           value_key: handle
           preview:
@@ -90,15 +164,35 @@ collections_config:
               - key: title
             image:
               - key: featuredImage.url
+          required: false
+        comment: Shown below the post, and the post is listed on each product's page.
+          Run the product sync to list new products.
+        cascade: true
+    add_options:
+      - name: Journal post
+        icon: post_add
+        schema: default
+    disable_add: false
+    disable_add_folder: false
+    disable_file_actions: false
+    schemas:
+      default:
+        path: .cloudcannon/schemas/post.md
+        reorder_inputs: true
+        hide_extra_inputs: false
+        remove_empty_inputs: false
+        remove_extra_inputs: true
+        name: Journal post
+        icon: post_add
   product_pages:
     path: src/content/product-pages
     name: Product pages
-    description: Content around each Shopify product. A page appears here for every product once the Shopify sync runs.
-    url: /products/[slug]/
     icon: local_mall
-    disable_add: true
-    disable_add_folder: true
-    disable_file_actions: true
+    url: /products/[slug]/
+    disable_url: false
+    include_developer_files: false
+    description: Content around each Shopify product. A page appears here for every
+      product once the Shopify sync runs.
     _enabled_editors:
       - visual
       - data
@@ -106,15 +200,19 @@ collections_config:
       tagline:
         type: textarea
         comment: Shown under the product title.
-  collection_pages:
-    path: src/content/collection-pages
-    name: Collection pages
-    description: Content around each Shopify collection. A page appears here for every collection once the Shopify sync runs.
-    url: /collections/[slug]/
-    icon: category
+        cascade: true
     disable_add: true
     disable_add_folder: true
     disable_file_actions: true
+  collection_pages:
+    path: src/content/collection-pages
+    name: Collection pages
+    icon: category
+    url: /collections/[slug]/
+    disable_url: false
+    include_developer_files: false
+    description: Content around each Shopify collection. A page appears here for
+      every collection once the Shopify sync runs.
     _enabled_editors:
       - visual
       - data
@@ -122,30 +220,64 @@ collections_config:
       heading:
         type: text
         comment: Leave empty to use the collection's title from Shopify.
+        cascade: true
       intro:
         type: markdown
         options:
+          allow_resize: true
+          allow_custom_markup: false
+          remove_custom_markup: false
+          initial_height: 320
+          blockquote: true
           bold: true
+          bulletedlist: true
+          code: false
+          copyformatting: false
+          embed: false
+          expandable: false
+          horizontalrule: false
+          image: true
+          image_size_attributes: false
+          indent: false
           italic: true
           link: true
+          numberedlist: true
+          outdent: false
+          redo: false
+          removeformat: true
+          resize_style: contain
+          snippet: true
+          strike: false
+          subscript: false
+          superscript: false
+          table: false
+          underline: false
+          undo: false
+          required: false
+        cascade: true
       image:
         type: image
+        cascade: true
       image_alt:
         type: text
         label: Image description
-  data:
-    path: src/data
-    name: Site settings
-    icon: settings
-    glob:
-      - '*.json'
-    disable_url: true
+        cascade: true
     disable_add: true
     disable_add_folder: true
     disable_file_actions: true
+  data:
+    path: src/data
+    glob:
+      - '*.json'
+    name: Site settings
+    icon: settings
+    disable_url: true
+    include_developer_files: false
     _enabled_editors:
       - data
-
+    disable_add: true
+    disable_add_folder: true
+    disable_file_actions: true
 collection_groups:
   - heading: Content
     collections:
@@ -158,47 +290,36 @@ collection_groups:
   - heading: Settings
     collections:
       - data
-
-data_config:
-  site:
-    path: src/data/site.json
-  announcement:
-    path: src/data/announcement.json
-  shop:
-    path: src/data/shop.json
-  shopify_products:
-    path: src/data/shopify/products.json
-  shopify_collections:
-    path: src/data/shopify/collections.json
-
-_editables:
-  content:
-    bold: true
-    italic: true
-    link: true
-    bulletedlist: true
-    numberedlist: true
-    blockquote: true
-    format: p h2 h3
-
 _inputs:
   _schema:
     hidden: true
+    cascade: true
   title:
-    type: text
+    type: markdown
+    cascade: true
+    options:
+      bold: true
+      italic: true
+      table: true
   description:
     type: textarea
     comment: Used in search results and link previews.
+    cascade: true
   content_blocks:
     type: array
-    label: Sections
     options:
       structures:
         values_from_glob:
           - /src/components/blocks/*.cloudcannon.structure-value.yml
-
+      disable_add: false
+      disable_remove: false
+      disable_reorder: false
+      required: false
+    label: Sections
+    cascade: true
 _structures:
   links:
+    style: select
     values:
       - label: Link
         icon: link
@@ -221,61 +342,128 @@ _structures:
         _inputs:
           label:
             type: text
+            cascade: true
           url:
             type: url
-
-
+            cascade: true
+_editables:
+  content:
+    allow_custom_markup: false
+    remove_custom_markup: false
+    blockquote: true
+    bold: true
+    bulletedlist: true
+    code: false
+    copyformatting: false
+    embed: false
+    expandable: false
+    format: p h2 h3
+    horizontalrule: false
+    image: true
+    image_size_attributes: false
+    indent: false
+    italic: true
+    link: true
+    numberedlist: true
+    outdent: false
+    redo: false
+    removeformat: true
+    resize_style: contain
+    snippet: true
+    strike: false
+    subscript: false
+    superscript: false
+    table: false
+    underline: false
+    undo: false
 file_config:
   - glob: src/data/site.json
     _inputs:
       title:
         type: text
         label: Store name
+        cascade: true
       description:
         type: textarea
         comment: The default description for search results and link previews.
+        cascade: true
       nav:
         type: array
-        label: Navigation
         options:
           structures: _structures.links
+          disable_add: false
+          disable_remove: false
+          disable_reorder: false
+          required: false
+        label: Navigation
+        cascade: true
       footer_text:
         type: textarea
+        cascade: true
       footer_links:
         type: array
         options:
           structures: _structures.links
+          disable_add: false
+          disable_remove: false
+          disable_reorder: false
+          required: false
+        cascade: true
   - glob: src/data/announcement.json
     _inputs:
       enabled:
         type: switch
         label: Show the announcement bar
+        cascade: true
       text:
         type: text
+        cascade: true
       link:
         type: object
         options:
           preview:
             icon: link
+          required: false
+        cascade: true
       link.label:
         type: text
         comment: Leave empty to hide the link.
+        cascade: true
       link.url:
         type: url
+        cascade: true
   - glob: src/data/shop.json
     _inputs:
       add_to_cart_label:
         type: text
+        cascade: true
       sold_out_label:
         type: text
+        cascade: true
       cart_heading:
         type: text
+        cascade: true
       cart_empty:
         type: text
         label: Empty cart message
+        cascade: true
       checkout_label:
         type: text
         label: Checkout button
+        cascade: true
       shipping_note:
         type: textarea
         comment: Shown above the checkout button.
+        cascade: true
+data_config:
+  site:
+    path: src/data/site.json
+  announcement:
+    path: src/data/announcement.json
+  shop:
+    path: src/data/shop.json
+  shopify_products:
+    path: src/data/shopify/products.json
+  shopify_collections:
+    path: src/data/shopify/collections.json
+timezone: Pacific/Auckland
