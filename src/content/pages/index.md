@@ -4,7 +4,7 @@ title: Sunbeam Brew Co.
 description: Brewing gear, ceramics and fresh coffee for slow mornings at home.
 content_blocks:
   - _type: hero
-    heading: Make the first cup the best part of the day. Changed!
+    heading: Make the first cup the best part of the day.
     subheading: Pour-over sets, hand-finished ceramics and small-batch coffee,
       chosen for slow mornings at home.
     image: /images/pour-over.svg
